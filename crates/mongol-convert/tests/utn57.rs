@@ -1,7 +1,7 @@
 //! UTN #57 output is always available: the pure-Rust `zvvnmod-utn57` backend is linked into the
 //! core, so these tests run in the default build on every platform.
 
-use mongol_convert::{translate, CodeType, MongolConvertError};
+use mongol_convert::{translate, translate_with_warnings, CodeType, MongolConvertError, Warning};
 
 #[test]
 fn passthrough_text_reaches_utn57_unchanged() {
@@ -273,4 +273,157 @@ fn a_nirugu_and_a_middle_dot_reach_menk_shape() {
 
     assert_eq!(out, "\u{E271}\u{E26C}\u{E23E}\u{E263}\u{E243}");
     assert!(!out.contains('\u{E0E5}'), "formal nirugu leaked: {out:?}");
+}
+
+#[test]
+fn non_bowed_medial_tooth_before_aa_fina_is_preserved_while_bowed_ligature_contracts() {
+    // Under zvvnmod-utn57 0.5.0 / mongol-norm 0.5.0 (mng-canonical/6), non-bowed
+    // `N_INIT A_MEDI AA_FINA` keeps its medial tooth as `ᠨᠠᠠ᠋` `[n, a, a, fvs1]`.
+    let n_a_aa_hub = "\u{E027}\u{E005}\u{E00D}";
+    let n_a_aa_utn57 = "\u{1828}\u{1820}\u{1820}\u{180B}";
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57, n_a_aa_hub).unwrap(),
+        n_a_aa_utn57
+    );
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Zvvnmod, n_a_aa_utn57).unwrap(),
+        n_a_aa_hub
+    );
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57Shape, n_a_aa_hub).unwrap(),
+        "NAAa"
+    );
+    assert_eq!(
+        translate(CodeType::Utn57Shape, CodeType::Zvvnmod, "NAAa").unwrap(),
+        n_a_aa_hub
+    );
+
+    // Without the medial tooth, `N_INIT AA_FINA` stays distinct (`NAa`).
+    let n_aa_hub = "\u{E027}\u{E00D}";
+    let n_aa_utn57 = translate(CodeType::Zvvnmod, CodeType::Utn57, n_aa_hub).unwrap();
+    assert_ne!(n_aa_utn57, n_a_aa_utn57);
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Zvvnmod, &n_aa_utn57).unwrap(),
+        n_aa_hub
+    );
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57Shape, n_aa_hub).unwrap(),
+        "NAa"
+    );
+
+    // Bowed `B_A_INIT AA_FINA` (E07C E00D) normalizes to `ᠪᠠ᠋` `[b, a, fvs1]` (C2), shapes to
+    // `BAAa` (E8), and round-trips through both `utn57` and `utn57_shape`.
+    let b_a_aa_hub = "\u{E07C}\u{E00D}";
+    let b_a_aa_utn57 = "\u{182A}\u{1820}\u{180B}";
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57, b_a_aa_hub).unwrap(),
+        b_a_aa_utn57
+    );
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Zvvnmod, b_a_aa_utn57).unwrap(),
+        b_a_aa_hub
+    );
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57Shape, b_a_aa_hub).unwrap(),
+        "BAAa"
+    );
+    for spelling in ["BAAa", "BAa"] {
+        assert_eq!(
+            translate(CodeType::Utn57Shape, CodeType::Zvvnmod, spelling).unwrap(),
+            b_a_aa_hub,
+            "spelling={spelling}"
+        );
+    }
+}
+
+#[test]
+fn standalone_c3_c4_tail_contractions_round_trip_without_invented_zwj_warning() {
+    // Under mng-canonical/6, standalone `I_INIT AA_FINA` (E04D E00D) and `O_INIT AA_FINA`
+    // (E001 E00D) encode via C4/C3 as `‍ᠭ᠌` `[zwj, g, fvs2]` and `‍ᠪ᠋` `[zwj, b, fvs1]`,
+    // round-trip through both `utn57` and `utn57_shape`, and do not trigger `InventedZwj`.
+    for (hub, utn57, shape) in [
+        ("\u{E04D}\u{E00D}", "\u{200D}\u{182D}\u{180C}", "IAa"),
+        ("\u{E001}\u{E00D}", "\u{200D}\u{182A}\u{180B}", "OAa"),
+    ] {
+        let forward = translate_with_warnings(CodeType::Zvvnmod, CodeType::Utn57, hub).unwrap();
+        assert_eq!(forward.text, utn57, "hub={hub:?}");
+        assert!(forward.warnings.is_empty(), "{:?}", forward.warnings);
+        assert_eq!(
+            translate(CodeType::Utn57, CodeType::Zvvnmod, utn57).unwrap(),
+            hub,
+            "utn57={utn57:?}"
+        );
+
+        let shaped = translate_with_warnings(CodeType::Zvvnmod, CodeType::Utn57Shape, hub).unwrap();
+        assert_eq!(shaped.text, shape, "hub={hub:?}");
+        assert!(shaped.warnings.is_empty(), "{:?}", shaped.warnings);
+        assert_eq!(
+            translate(CodeType::Utn57Shape, CodeType::Zvvnmod, shape).unwrap(),
+            hub,
+            "shape={shape}"
+        );
+    }
+
+    // Unpinned `‍ᠭ` `[zwj, g]` also decodes to `I_INIT AA_FINA`.
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Zvvnmod, "\u{200D}\u{182D}").unwrap(),
+        "\u{E04D}\u{E00D}"
+    );
+
+    // Mixed run with both a genuine open-edge glyph (`A_FINA`, U+E00C) and a C4 tail
+    // (`I_INIT AA_FINA`, U+E04D U+E00D): only the 1 genuine edge joiner is reported.
+    let mixed = translate_with_warnings(
+        CodeType::Zvvnmod,
+        CodeType::Utn57,
+        "\u{E00C}\u{E04D}\u{E00D}",
+    )
+    .unwrap();
+    assert_eq!(
+        mixed.text,
+        "\u{200D}\u{1820}\u{180C}\u{200C}\u{200D}\u{182D}\u{180C}"
+    );
+    assert_eq!(mixed.warnings.len(), 1, "{:?}", mixed.warnings);
+    match &mixed.warnings[0] {
+        Warning::Utn57(reason) => assert!(reason.contains("1 invented ZWJ"), "{reason}"),
+        other => panic!("unexpected warning {other:?}"),
+    }
+}
+
+#[test]
+fn z_keep_bowed_zwnj_aa_round_trips_under_mng_canonical_6() {
+    // `A_INIT B_FINA AA_FINA` (E000 E02B E00D) synthesizes and preserves Z-Keep ZWNJ:
+    // `ᠠ᠋ᠪ‌ᠠ᠌` `[a, fvs1, b, zwnj, a, fvs2]` (`ABZwnjAa`), with no InventedZwj warning.
+    let hub = "\u{E000}\u{E02B}\u{E00D}";
+    let utn57 = "\u{1820}\u{180B}\u{182A}\u{200C}\u{1820}\u{180C}";
+    let forward = translate_with_warnings(CodeType::Zvvnmod, CodeType::Utn57, hub).unwrap();
+    assert_eq!(forward.text, utn57);
+    assert!(forward.warnings.is_empty(), "{:?}", forward.warnings);
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Zvvnmod, utn57).unwrap(),
+        hub
+    );
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57Shape, hub).unwrap(),
+        "ABZwnjAa"
+    );
+    assert_eq!(
+        translate(CodeType::Utn57Shape, CodeType::Zvvnmod, "ABZwnjAa").unwrap(),
+        hub
+    );
+
+    // Unmerged `B_INIT AA_FINA` (E029 E00D) connects without ZWNJ and normalizes to
+    // `ᠪᠠ᠋` `[b, a, fvs1]`, while `ᠪ‌ᠠ᠌` `[b, zwnj, a, fvs2]` decodes to `B_INIT AA_FINA`.
+    assert_eq!(
+        translate(CodeType::Zvvnmod, CodeType::Utn57, "\u{E029}\u{E00D}").unwrap(),
+        "\u{182A}\u{1820}\u{180B}"
+    );
+    assert_eq!(
+        translate(
+            CodeType::Utn57,
+            CodeType::Zvvnmod,
+            "\u{182A}\u{200C}\u{1820}\u{180C}"
+        )
+        .unwrap(),
+        "\u{E029}\u{E00D}"
+    );
 }

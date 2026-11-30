@@ -136,6 +136,45 @@ fn chi_expands_to_two_o_units() {
 }
 
 #[test]
+fn single_pass_expansions_and_z_keep_round_trip_through_utn57_shape() {
+    // mongol-norm 0.5.0 (mng-canonical/6):
+    // - E6: `‍ᠭ᠌` [zwj, g, fvs2] -> `IAa`
+    // - E7: `‍ᠪ᠋` [zwj, b, fvs1] -> `OAa`
+    // - E8: `ᠪᠠ᠋` [b, a, fvs1] -> `BAAa`
+    // - E9: `ᠠ᠋` [a, fvs1] / `ᠡ` [e] -> `AAa`
+    // - Z-Keep: `ᠠ᠋ᠪ‌ᠠ᠌` [a, fvs1, b, zwnj, a, fvs2] -> `ABZwnjAa`
+    let cases = [
+        ("\u{200D}\u{182D}\u{180C}", "IAa", &["IAa", "ZwjG"][..]),
+        ("\u{200D}\u{182A}\u{180B}", "OAa", &["OAa", "ZwjB2"][..]),
+        ("\u{182A}\u{1820}\u{180B}", "BAAa", &["BAAa", "BAa"][..]),
+        ("\u{1820}\u{180B}", "AAa", &["AAa", "A"][..]),
+        (
+            "\u{1820}\u{180B}\u{182A}\u{200C}\u{1820}\u{180C}",
+            "ABZwnjAa",
+            &["ABZwnjAa", "A+B+Zwnj+Aa"][..],
+        ),
+    ];
+    for (canonical_utn57, expected_shape, accepted_spellings) in cases {
+        assert_eq!(
+            translate(CodeType::Utn57, CodeType::Utn57Shape, canonical_utn57).unwrap(),
+            expected_shape,
+            "utn57={canonical_utn57:?}"
+        );
+        for &spelling in accepted_spellings {
+            assert_eq!(
+                translate(CodeType::Utn57Shape, CodeType::Utn57, spelling).unwrap(),
+                canonical_utn57,
+                "spelling={spelling}"
+            );
+        }
+    }
+    assert_eq!(
+        translate(CodeType::Utn57, CodeType::Utn57Shape, "\u{1821}").unwrap(),
+        "AAa"
+    );
+}
+
+#[test]
 fn a_spelling_that_is_not_one_is_an_error_not_passthrough() {
     let error = translate(CodeType::Utn57Shape, CodeType::Utn57, "Hello").unwrap_err();
     assert!(error.to_string().contains("utn57_shape:"), "{error}");

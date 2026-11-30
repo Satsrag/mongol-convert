@@ -15,8 +15,11 @@ fn page_round_trip(text: &str) -> String {
 
 #[test]
 fn the_issue_text_survives_the_page_round_trip() {
-    let text = "A\nAZwj\nZwjAZwj\nZwjA";
-    assert_eq!(page_round_trip(text), text);
+    // Under mongol-norm 0.5.0 (mng-canonical/6, rule E9), isolated `A` expands to `AAa` in
+    // `utn57_shape` while `AZwj`, `ZwjAZwj`, and `ZwjA` stay distinct and unchanged.
+    let canonical = "AAa\nAZwj\nZwjAZwj\nZwjA";
+    assert_eq!(page_round_trip(canonical), canonical);
+    assert_eq!(page_round_trip("A\nAZwj\nZwjAZwj\nZwjA"), canonical);
 }
 
 #[test]

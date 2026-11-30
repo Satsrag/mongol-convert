@@ -318,9 +318,9 @@ dependencies = [
 
 [[package]]
 name = "mongol-norm"
-version = "0.4.2"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4942430651377af8ba4825bf3a7dba66711cef7be9ed0e6a98faf7c0b8f50156"
+checksum = "146045cf01723f2c438e538b843a6c69a52b6f05dff143000b9fb0f46c4ed83d"
 
 [[package]]
 name = "nom"
@@ -816,9 +816,9 @@ checksum = "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
 
 [[package]]
 name = "zvvnmod-utn57"
-version = "0.4.1"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0578d33a46cb58e09f2e48f85c3c12ecf91910771a9190430491f3732dd26d7"
+checksum = "275ef37157973d31bd0b5382f698cb7bdb234929e36c29af33a0a85574aec9d1"
 dependencies = [
  "mongol-norm",
 ]
