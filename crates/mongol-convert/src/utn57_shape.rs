@@ -192,4 +192,20 @@ mod tests {
         assert_eq!(encode("\u{1842}").unwrap(), "OO");
         assert_eq!(decode("OO").unwrap(), "\u{1824}\u{180B}\u{1823}\u{180B}");
     }
+
+    #[test]
+    fn single_pass_expansions_and_z_keep_round_trip() {
+        // E6 (`‍ᠭ᠌` [zwj, g, fvs2]), E7 (`‍ᠪ᠋` [zwj, b, fvs1]), E8 (`ᠪᠠ᠋` [b, a, fvs1]),
+        // E9 (`ᠠ᠋` [a, fvs1]), and Z-Keep (`ᠠ᠋ᠪ‌ᠠ᠌` [a, fvs1, b, zwnj, a, fvs2]).
+        for (canonical, shape) in [
+            ("\u{200D}\u{182D}\u{180C}", "IAa"),
+            ("\u{200D}\u{182A}\u{180B}", "OAa"),
+            ("\u{182A}\u{1820}\u{180B}", "BAAa"),
+            ("\u{1820}\u{180B}", "AAa"),
+            ("\u{1820}\u{180B}\u{182A}\u{200C}\u{1820}\u{180C}", "ABZwnjAa"),
+        ] {
+            assert_eq!(encode(canonical).unwrap(), shape, "canonical={canonical:?}");
+            assert_eq!(decode(shape).unwrap(), canonical, "shape={shape}");
+        }
+    }
 }

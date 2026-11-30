@@ -104,8 +104,8 @@ fn the_initial_ligature_round_trips_through_utn57() {
 
 #[test]
 fn a_hand_written_medial_glyph_alone_matches_the_initial_ligature() {
-    // Under mongol-norm 0.4 / mng-canonical/5 the joined and unjoined forms of E09C are
-    // equivalent, so a lone medial G+O is spelled the same as E096: no invented ZWJ.
+    // Since mongol-norm 0.4 (mng-canonical/5 and mng-canonical/6) the joined and unjoined forms
+    // of E09C are equivalent, so a lone medial G+O is spelled the same as E096: no invented ZWJ.
     let padded = translate_with_warnings(CodeType::Zvvnmod, CodeType::Utn57, HUB_G_O_FINA).unwrap();
 
     assert_eq!(padded.text, UTN57_G_O_ISOL);
