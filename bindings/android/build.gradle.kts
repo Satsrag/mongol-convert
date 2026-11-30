@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.zvvnmod"
-version = "0.8.1"
+version = "0.8.5"
 
 android {
     namespace = "com.zvvnmod.mongolconvert"
