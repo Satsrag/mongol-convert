@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'MongolConvert'
-  s.version      = '0.8.5'
+  s.version      = '0.8.6'
   s.summary      = 'Mongolian Encoding Converter — Rust core via UniFFI.'
   s.description  = 'Convert between Mongolian encodings (Zvvnmod, Z52, Menk-shape/letter, Delehi, UTN #57). '\
                    'Backed by the shared Rust mongol-convert core.'
