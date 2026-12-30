@@ -2,9 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-本项目是 [east-mod/meco](https://github.com/east-mod/meco) 的 Rust 版 fork，新增了 UTN #57（GB/T 25914-2023）支持。
-
-传统蒙古文编码转换工具，支持 Delehi、MenkLetter、UTN #57、MenkShape、Z52 和 ZVVNMOD 互转。核心用 Rust 编写，提供命令行、Rust 库，以及 C、Swift、Android、WebAssembly 包，全部在本地运行，不依赖外部程序。
+传统蒙古文编码转换工具，支持 Delehi、MenkLetter、UTN #57（GB/T 25914-2023）、MenkShape、Z52 和 ZVVNMOD 互转。核心用 Rust 编写，提供命令行、Rust 库，以及 C、Swift、Android、WebAssembly 包，全部在本地运行，不依赖外部程序。
 
 ## 在线试用
 
@@ -66,7 +64,6 @@ Go、Python、PHP、Java、Dart 等可以通过 C ABI 调用。各语言示例�
 ## 注意
 
 - 迁移数据时请保留原文和它的源编码。转换可能合并不同写法，往返转换不保证完全一致。
-- 旧编码之间的转换已与原 Java 实现逐字节比对。
 
 ## 开发
 
@@ -84,4 +81,4 @@ cargo test --workspace --locked
 
 ## 许可证
 
-Apache-2.0。本项目原名 `meco`，移植自 Java 版 [east-mod/meco](https://github.com/east-mod/meco)。
+Apache-2.0。最初源自 [east-mod/meco](https://github.com/east-mod/meco)，现作为独立项目维护。

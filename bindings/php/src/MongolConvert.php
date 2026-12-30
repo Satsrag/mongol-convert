@@ -7,8 +7,8 @@ namespace MongolConvert;
 /**
  * Mongolian Encoding Converter.
  *
- * Thin PHP wrapper over the Rust `mongol-convert` core via FFI. Drop-in replacement for hand-maintained
- * PHP ports: one shared, Java-verified engine instead of a parallel reimplementation.
+ * Thin PHP wrapper over the Rust `mongol-convert` core via FFI: one shared Rust engine instead
+ * of a parallel PHP reimplementation.
  *
  * Usage:
  *   use MongolConvert\MongolConvert;

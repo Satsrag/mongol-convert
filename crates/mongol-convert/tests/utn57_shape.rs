@@ -23,7 +23,7 @@ fn a_word_reaches_the_shape_encoding_from_any_source() {
 /// The shape encoding never disagrees with `utn57`: read as a source, it reaches every target
 /// exactly as the UTN #57 spelling it stands for does. (That the legacy targets are not the
 /// identity of their own input — ᠰᠠᠢᠨ comes back from the hub with FVS3 marks — is the hub's
-/// Java-parity behaviour, the same on both paths.)
+/// table behaviour, identical on both paths.)
 #[test]
 fn a_spelled_word_reaches_every_target_as_the_utn57_spelling_does() {
     let utn57 = translate(CodeType::Delehi, CodeType::Utn57, SAIN_DELEHI).unwrap();

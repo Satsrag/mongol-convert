@@ -1,10 +1,9 @@
-//! Port of `shape/to/menk/MenkShapeTranslateRuleTo.java`. Zvvnmod -> Menk-shape. Keys on `get_key`.
-//! The only stateful shape rule: `reslove_tsatslaga` overrides the key "" to "" when the
-//! immediately preceding fragment ended in a Zvvnmod tail code (depends on prior fragment content).
+//! ZVVNMOD -> MenkShape rule. Keys on `get_key`.
+//! Stateful shape rule: `reslove_tsatslaga` overrides `U+E00D` to `U+E26A` when the immediately
+//! preceding fragment ended in a ZVVNMOD tail code.
 
 use crate::code_mapper::StaticMap;
 use crate::shape::rule::ShapeTranslateRule;
-use crate::tables::zvvnmod_birga::zvvnmod_birga_to_menk_shape;
 use crate::tables::to_menk_shape::TO_MENK_SHAPE;
 use crate::unicode::zvvnmod;
 use crate::word::char_type::CharType;
@@ -20,15 +19,11 @@ impl ShapeTranslateRule for MenkShapeTo {
     }
 
     fn contains(&self, fragment: &ShapeWordFragment) -> bool {
-        let key = fragment.get_key();
-        zvvnmod_birga_to_menk_shape(&key).is_some() || MAP.contains_key(&key)
+        MAP.contains_key(&fragment.get_key())
     }
 
     fn get_mapper_code(&self, pre: &[char], fragment: &ShapeWordFragment) -> Option<&'static str> {
         let key = fragment.get_key();
-        if let Some(menk_shape) = zvvnmod_birga_to_menk_shape(&key) {
-            return Some(menk_shape);
-        }
         if let Some(r) = reslove_tsatslaga(pre, &key) {
             return Some(r);
         }

@@ -1,16 +1,15 @@
-//! Z52 Unicode block predicates. Port of `word/Z52UnicodeBlock.java`, backed by the generated
-//! membership sets (`tables::z52_block`).
+//! Z52 Unicode block predicates, backed by `tables::z52_block`.
 
-use crate::tables::z52_block::{Z52_CODE_PUNCTUATIONS, Z52_CODES};
+use crate::tables::z52_block::{Z52_CODES, Z52_CODE_PUNCTUATIONS};
 use crate::unicode::sorted_contains;
 
-/// Java `Z52UnicodeBlock.z52Codes.contains` — the Z52 glyph code points (sparse).
+/// True if `c` is a Z52 glyph code point (sparse set).
 #[inline]
 pub fn is_z52_code(c: char) -> bool {
     sorted_contains(Z52_CODES, c)
 }
 
-/// Java `Z52UnicodeBlock.z52CodePunctuations.contains` — the Z52 punctuation code points.
+/// True if `c` is a Z52 punctuation code point (`U+184F..=U+1863`).
 #[inline]
 pub fn is_z52_code_punctuation(c: char) -> bool {
     sorted_contains(Z52_CODE_PUNCTUATIONS, c)

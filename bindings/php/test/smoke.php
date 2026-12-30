@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Verify the PHP FFI binding against the Java golden corpus.
+// Verify the PHP FFI binding against the shared golden corpus.
 // Run: MONGOL_CONVERT_LIB=/abs/path/to/libmongol_convert.dylib php -d ffi.enable=1 test/smoke.php
 
 require __DIR__ . '/../src/MongolConvert.php';
@@ -56,6 +56,6 @@ foreach ($buckets as $k => $rows) {
     printf("%-25s %d/%d ok\n", $k, count($rows) - $bad, count($rows));
 }
 
-printf("\nPHP FFI vs Java golden: %d/%d byte-exact\n", $ok, $total);
+printf("\nPHP FFI vs golden corpus: %d/%d byte-exact\n", $ok, $total);
 printf("version(): %s\n", MongolConvert::version());
 exit($ok === $total ? 0 : 1);

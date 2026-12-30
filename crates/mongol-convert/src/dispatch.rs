@@ -1,9 +1,7 @@
-//! Rule dispatch — the Rust replacement for Java's `@Rule/@From/@To` annotation registry and the
-//! Spring `RuleHolder`s. Compile-time exhaustive `match` over `CodeType`; rules are zero-sized
-//! statics (they hold no data — the big tables are separate statics), so no `LazyLock` is needed.
+//! Rule dispatch over `CodeType`.
 //!
-//! Letter rules (Delehi/MenkLetter) arrive in Step 6. Until then letter dispatch returns
-//! `MissTranslateRule` (the router currently reports letter encodings as Unsupported anyway).
+//! Rules are zero-sized statics referencing the lookup tables in `tables/`, so dispatch is a
+//! compile-time `match` with no runtime registry or lazy initialization.
 
 use crate::code_type::CodeType;
 use crate::error::MongolConvertError;

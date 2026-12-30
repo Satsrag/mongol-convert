@@ -2,8 +2,8 @@ Pod::Spec.new do |s|
   s.name         = 'MongolConvert'
   s.version      = '0.8.5'
   s.summary      = 'Mongolian Encoding Converter — Rust core via UniFFI.'
-  s.description  = 'Convert between Mongolian encodings (Zvvnmod, Z52, Menk-shape/letter, Delehi). '\
-                   'Backed by the shared Rust mongol-convert core, verified byte-exact against the original Java.'
+  s.description  = 'Convert between Mongolian encodings (Zvvnmod, Z52, Menk-shape/letter, Delehi, UTN #57). '\
+                   'Backed by the shared Rust mongol-convert core.'
   s.homepage     = 'https://github.com/Satsrag/mongol-convert'
   s.license      = { :type => 'Apache-2.0' }
   s.author       = 'zvvnmod'

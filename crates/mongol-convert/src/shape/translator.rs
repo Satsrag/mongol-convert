@@ -1,9 +1,8 @@
-//! Port of `shape/ShapeTranslator.java` — the greedy longest-match segmenter shared by every
-//! shape rule (both from-shape and to-shape directions).
+//! Greedy longest-match segmenter shared by every shape rule (from-shape and to-shape).
 //!
-//! Algorithm: append the U+E666 sentinel; greedily extend the current fragment while its key stays
-//! in the mapper; on a miss, backtrack one char, commit the longest match, and reprocess the char
-//! (Java's `i--`). Non-translate chars flush the pending fragment+word and pass through. The final
+//! Algorithm: append the `U+E666` sentinel; greedily extend the current fragment while its key
+//! stays in the mapper; on a miss, backtrack one char, commit the longest match, and reprocess
+//! the char. Non-translate chars flush the pending fragment+word and pass through. The final
 //! `pop` strips the appended sentinel.
 
 use crate::error::MongolConvertError;
@@ -65,7 +64,7 @@ impl ShapeTranslator {
                 fragment = ShapeWordFragment::new();
                 // i >= 1 here: at i == 0 the fragment becomes blank above and we return first.
                 fragment.set_head(self.rule.get_char_type(chars[i - 1]));
-                continue; // reprocess c (Java's i-- then loop i++)
+                continue; // reprocess c
             } else {
                 if fragment.is_not_blank() {
                     fragment.set_tail(Some(CharType::Other));

@@ -1,6 +1,6 @@
 {
     "name": "zvvnmod/mongol-convert",
-    "description": "Mongolian Encoding Converter — PHP FFI binding to the Rust mongol-convert core (verified byte-exact vs the original Java).",
+    "description": "Mongolian Encoding Converter — PHP FFI binding to the Rust mongol-convert core.",
     "type": "library",
     "license": "Apache-2.0",
     "keywords": ["mongolian", "encoding", "converter", "menk", "z52", "delehi", "ffi"],

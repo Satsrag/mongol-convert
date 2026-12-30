@@ -1,5 +1,4 @@
-//! Port of `letter/from/menk/MenkLetterTranslateRuleFrom.java` and
-//! `letter/to/menk/MenkTranslateRuleTo.java`. Menk-letter <-> Zvvnmod.
+//! MenkLetter (Menksoft Unicode) <-> ZVVNMOD rules.
 //!
 //! The to-rule is the most stateful in the library: a per-word `ue031` flag rewrites a trailing
 //! U+180D U+1822 across fragments, plus a chagh/hundii nature fallback over three tables.
@@ -194,8 +193,8 @@ impl LetterTranslateRuleTo for MenkLetterTo {
     }
 }
 
-// Java MenkTranslateRuleTo.get: resolveUe00c, then resolveSingleGiiAndUe011, then the
-// chagh/hundii table with a fallback to the base table when the nature table is empty/absent.
+// Resolve U+E00C and single-consonant + U+E011 overrides first, then look up the chagh/hundii
+// table with a fallback to the base table when the nature table entry is empty or absent.
 fn get_menk(pre: &str, s: &str, nature: Nature) -> Option<&'static str> {
     if let Some(r) = resolve_ue00c_menk(pre, s, nature) {
         return Some(r);

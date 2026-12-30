@@ -1,7 +1,7 @@
 # zvvnmod/mongol-convert (PHP)
 
-Mongolian Encoding Converter for PHP — a thin **FFI** binding to the Rust `mongol-convert` core, verified
-byte-exact against the original Java (`200/200` on the shared golden corpus). One engine for PHP,
+Mongolian Encoding Converter for PHP — a thin **FFI** binding to the Rust `mongol-convert` core,
+verified on the shared golden corpus (`200/200`). One engine for PHP,
 servers, web and mobile instead of a hand-maintained PHP reimplementation.
 
 ## Install
@@ -49,6 +49,6 @@ file is needed; for preloading you can switch to `FFI::load` of a `.h` if you pr
 
 ## Replacing the old PHP port
 
-This package is a drop-in for the hand-written `meco_php`: same conversions, but backed by the
-single Java-verified Rust core, so it can't drift. Swap `MongolConvert\TranslateService::translate(...)`
+This package replaces hand-written PHP ports with the single shared Rust core, so behavior
+stays consistent across platforms. Swap `MongolConvert\TranslateService::translate(...)`
 calls for `MongolConvert\MongolConvert::translate(...)` (note the argument order is `from, to, input`).

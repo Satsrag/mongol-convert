@@ -1,7 +1,7 @@
 //! ᠬᠦ as a whole word — the case from Satsrag/mongol-convert#32.
 //!
 //! ZVVNMOD had no `G i O f` glyph: every other bowed consonant carries both the word-initial and
-//! the medial ligature with a final O, G only the medial one (`E09C`), so the Java tables reached
+//! the medial ligature with a final O, G only the medial one (`E09C`), so legacy tables reached
 //! for it at the start of a word too. The UTN #57 encoder reads the hub by position, saw a medial
 //! glyph with nothing to its left, and invented a ZWJ. The hub now has `E096` for the word-initial
 //! ligature; the legacy tables never see it, since the ink is the one they already write for

@@ -1,4 +1,4 @@
-//! Ports of the `LetterTranslateRuleFrom` / `LetterTranslateRuleTo` Java interfaces.
+//! Rule interfaces for letter-based encodings (Delehi, MenkLetter) <-> ZVVNMOD.
 
 use crate::error::MongolConvertError;
 use crate::word::nature::Nature;

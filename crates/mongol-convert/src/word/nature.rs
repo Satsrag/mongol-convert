@@ -1,7 +1,4 @@
-//! Vowel-harmony nature of a Mongolian letter. Port of `word/Nature.java`.
-//!
-//! Only the enum is needed by the unicode classifier so far. The one-way `SAARMAG -> X`
-//! latch behaviour used by the word model is added in Step 3 when `LetterWord`/`ShapeWord` land.
+//! Vowel-harmony nature of a Mongolian letter (`Chagh`, `Hundii`, or neutral `Saarmag`).
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 pub enum Nature {

@@ -2,9 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A Rust fork of [east-mod/meco](https://github.com/east-mod/meco) that adds UTN #57 (GB/T 25914-2023) support.
-
-Convert traditional Mongolian text between encodings: Delehi, MenkLetter, UTN #57, MenkShape, Z52, and ZVVNMOD. Written in Rust, available as a CLI, a Rust library, and C, Swift, Android, and WebAssembly packages. Everything runs locally with no external dependencies.
+Convert traditional Mongolian text between encodings: Delehi, MenkLetter, UTN #57 (GB/T 25914-2023), MenkShape, Z52, and ZVVNMOD. Written in Rust, available as a CLI, a Rust library, and C, Swift, Android, and WebAssembly packages. Everything runs locally with no external dependencies.
 
 ## Try it online
 
@@ -66,7 +64,6 @@ Go, Python, PHP, Java, Dart, and others can load the C ABI. See [USAGE.md](USAGE
 ## Notes
 
 - Keep the original text and its encoding when migrating data. Conversion may merge different spellings, so a round trip is not guaranteed to be identical.
-- Conversions between the legacy encodings are verified byte-for-byte against the original Java implementation.
 
 ## Development
 
@@ -84,4 +81,4 @@ See [DISTRIBUTION.md](DISTRIBUTION.md) for the release process.
 
 ## License
 
-Apache-2.0. Formerly `meco`; a Rust port of the Java [east-mod/meco](https://github.com/east-mod/meco).
+Apache-2.0. Originally derived from [east-mod/meco](https://github.com/east-mod/meco); now maintained independently.

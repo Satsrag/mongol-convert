@@ -1,4 +1,4 @@
-//! Port of `shape/from/z52/Z52TranslateRuleFrom.java`. Z52 -> Zvvnmod. Keys on `get_locate_key`.
+//! Z52 -> ZVVNMOD rule. Keys on `get_locate_key`.
 
 use crate::code_mapper::StaticMap;
 use crate::shape::rule::ShapeTranslateRule;

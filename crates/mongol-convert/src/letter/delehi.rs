@@ -1,5 +1,4 @@
-//! Port of `letter/from/delehi/DelehiTranslateRuleFrom.java` and
-//! `letter/to/delehi/DelehiTranslateRuleTo.java`. Delehi (standard Unicode) <-> Zvvnmod.
+//! Delehi (GB/T 25914-2010 Unicode) <-> ZVVNMOD rules.
 
 use crate::code_mapper::StaticMap;
 use crate::error::MongolConvertError;
@@ -124,7 +123,7 @@ impl LetterTranslateRuleTo for DelehiTo {
     }
 }
 
-// Java DelehiTranslateRuleTo.get: resolveUe00c first, else concatAnd202f(pre, mapper.get(key)).
+// Resolve U+E00C ("n"/"a" tail disambiguation) first, else map and merge leading NNBSP.
 // Returns the new accumulated output string, or None if the key is unmapped.
 fn get_delehi(pre_letter_codes: &str, key: &str) -> Option<String> {
     // resolveUe00c: tail "n"/"a" disambiguation for U+E00C.

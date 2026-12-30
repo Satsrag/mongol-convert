@@ -1,5 +1,5 @@
-//! Zvvnmod -> strict Z52. Keys on `get_key` (unpadded). Rust extends the four active historical
-//! Java target mappings to the complete 21-position Z52 punctuation repertoire.
+//! ZVVNMOD -> strict Z52 rule. Keys on `get_key` (unpadded), with the complete 21-position Z52
+//! punctuation repertoire handled by `tables::z52_punctuation`.
 
 use crate::code_mapper::StaticMap;
 use crate::shape::rule::ShapeTranslateRule;

@@ -1,4 +1,4 @@
-//! Shared word-model spine. Ported from the Java `translate/word` package.
+//! Shared word and fragment models for shape and letter translators.
 
 pub mod char_type;
 pub mod letter_word;

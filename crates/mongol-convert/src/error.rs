@@ -1,11 +1,9 @@
-//! Error type. Folds the Java `State` / `TranslateState` / `DelehiState` runtime codes into one
-//! Rust enum.
+//! Error types returned by `mongol-convert`.
 //!
-//! Note (design decision #3): a content-level *unmappable code point* is **not** an error here —
-//! it is passed through unchanged. So [`MongolConvertError::NotFoundInMapper`] is reserved for internal/
-//! diagnostic use. The default build's public `translate` returns `Err` only for structural problems
-//! (unsupported encoding, unsupported series, unknown enum string) and for UTN #57 conversion
-//! failures reported by the in-process `zvvnmod-utn57` backend.
+//! Content-level *unmappable code points* are **not** errors — they are passed through unchanged.
+//! [`MongolConvertError::NotFoundInMapper`] is reserved for internal/diagnostic use. Public
+//! `translate` returns `Err` only for structural problems (unsupported encoding, unknown encoding
+//! name, unsupported repair option) and UTN #57 conversion failures from `zvvnmod-utn57`.
 
 use crate::code_type::CodeType;
 use std::fmt;

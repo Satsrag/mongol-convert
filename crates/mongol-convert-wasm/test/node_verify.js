@@ -1,4 +1,4 @@
-// Verify the WASM (Node target) binding against the Java golden corpus.
+// Verify the WASM (Node target) binding against the shared golden corpus.
 // Usage: node node_verify.js [pkgDir]   (pkgDir defaults to ../pkg produced by `wasm-pack build`)
 const path = require("path");
 const fs = require("fs");
@@ -43,6 +43,6 @@ for (const [k, rows] of buckets) {
   }
   console.log(`${k}: ${rows.length - bad}/${rows.length} ok`);
 }
-console.log(`\nWASM (Node) vs Java golden: ${ok}/${total} byte-exact`);
+console.log(`\nWASM (Node) vs golden corpus: ${ok}/${total} byte-exact`);
 console.log("version():", lib.version());
 process.exit(ok === total ? 0 : 1);
