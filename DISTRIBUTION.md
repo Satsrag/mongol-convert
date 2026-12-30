@@ -2,8 +2,6 @@
 
 One Rust core (`mongol-convert`), one thin binding per ecosystem, and one release pipeline
 (`.github/workflows/release.yml`) that builds every native artifact from a single version tag.
-**Recommendation:** publish `mongol-convert/` as its own Git repository (so the workflow, `Package.swift`,
-and the per-language packages sit at the repo root, like `meco_php`/`meco_dart` are separate repos).
 
 ## How a consumer adds it (the goal: one line)
 
@@ -26,7 +24,7 @@ Usage is the same everywhere: `translate(from, to, input)` with names
 
 | Binding | Verified here? |
 |---|---|
-| PHP FFI | ✅ 200/200 byte-exact vs Java (this machine, PHP 8.5) |
+| PHP FFI | ✅ 200/200 byte-exact on the shared golden corpus (this machine, PHP 8.5) |
 | WASM (Node) | ✅ 200/200 byte-exact |
 | Swift (UniFFI) | ✅ 120/120 byte-exact (host arm64-apple-darwin) |
 | C ABI | ✅ 200/200 byte-exact (C smoke) |
@@ -136,5 +134,5 @@ or enable JitPack for `implementation("com.github.zvvnmod.mongol-convert-android
 ## Why this shape
 
 The C ABI is the universal server interop (PHP/Go/Java all load it); UniFFI gives idiomatic
-Swift/Kotlin for native apps; wasm covers the web. Every consumer runs the same Java-verified core,
-so behavior can never drift across platforms — the problem the old per-language ports had.
+Swift/Kotlin for native apps; wasm covers the web. Every consumer runs the same Rust core,
+so behavior stays consistent across platforms instead of drifting across per-language reimplementations.

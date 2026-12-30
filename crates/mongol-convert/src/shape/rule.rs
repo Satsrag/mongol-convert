@@ -1,4 +1,4 @@
-//! Port of the `ShapeTranslateRule` Java interface.
+//! Rule interface for shape-based encodings (Z52, MenkShape) <-> ZVVNMOD.
 
 use crate::word::char_type::CharType;
 use crate::word::shape_word::ShapeWordFragment;
@@ -14,7 +14,7 @@ pub(crate) trait ShapeTranslateRule: Sync {
     /// `pre` is the concatenated content of all preceding fragments in the word (for stateful rules).
     fn get_mapper_code(&self, pre: &[char], fragment: &ShapeWordFragment) -> Option<&'static str>;
 
-    /// CharType of a code point (used to set fragment head/tail). `None` mirrors Java returning null
-    /// for the to-shape rules, which key on `get_key` (unpadded) and so ignore head/tail.
+    /// CharType of a code point (used to set fragment head/tail). `None` for to-shape rules,
+    /// which key on `get_key` (unpadded) and ignore head/tail context.
     fn get_char_type(&self, c: char) -> Option<CharType>;
 }

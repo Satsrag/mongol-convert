@@ -1,8 +1,9 @@
-//! Port of `letter/from/LetterFromTranslator.java`. Letter -> Zvvnmod.
+//! Letter -> ZVVNMOD translator.
 //!
-//! Like the shape translator but over `LetterWord`/`LetterWordFragment`, with two distinctions:
-//! `is_word_code_point` (greedy trigger) vs `is_translate_code_point` (a connector attaches to the
-//! next fragment), and per-fragment Nature that resolves against the word nature in `translate_word`.
+//! Like `ShapeTranslator` but over `LetterWord`/`LetterWordFragment`, distinguishing
+//! `is_word_code_point` (greedy trigger) from `is_translate_code_point` (a connector attaches to
+//! the next fragment), and resolving per-fragment `Nature` against the word nature in
+//! `translate_word`.
 
 use crate::error::MongolConvertError;
 use crate::letter::rule::{LetterTranslateRuleFrom, WORD_CONNECTOR};
@@ -116,13 +117,12 @@ impl LetterFromTranslator {
     }
 }
 
-/// Emit one mapped fragment, restoring the suffix boundary the tables flatten.
+/// Emit one mapped fragment, restoring the suffix boundary as NNBSP.
 ///
-/// Those tables were generated when the hub spelled a suffix boundary as an ordinary space: every
-/// entry whose key carries the word connector puts that boundary at the head of its value as a
-/// leading space, and nothing else does. So a key with the connector is exactly the case where that
-/// leading space is the boundary rather than a word gap, and it goes back to NNBSP here instead of
-/// requiring the generated tables to be rebuilt.
+/// Entries in `tables::from_delehi` / `tables::from_menk_letter` whose key carries the word
+/// connector (`U+202F`) put that boundary at the head of their value as a leading space, and
+/// nothing else does. Restore that leading space back to `WORD_CONNECTOR` here so the suffix
+/// boundary survives through the ZVVNMOD hub.
 fn push_mapped(builder: &mut String, key: &str, mapped: &str) {
     if key.contains(WORD_CONNECTOR) {
         if let Some(rest) = mapped.strip_prefix(' ') {

@@ -66,7 +66,6 @@ Go, Python, PHP, Java, Dart, and others can load the C ABI. See [USAGE.md](USAGE
 ## Notes
 
 - Keep the original text and its encoding when migrating data. Conversion may merge different spellings, so a round trip is not guaranteed to be identical.
-- Conversions between the legacy encodings are verified byte-for-byte against the original Java implementation.
 
 ## Development
 
@@ -84,4 +83,4 @@ See [DISTRIBUTION.md](DISTRIBUTION.md) for the release process.
 
 ## License
 
-Apache-2.0. Formerly `meco`; a Rust port of the Java [east-mod/meco](https://github.com/east-mod/meco).
+Apache-2.0. Originally derived from [east-mod/meco](https://github.com/east-mod/meco); now maintained independently.

@@ -1,4 +1,4 @@
-//! Letter word + fragment model. Port of `word/LetterWordFragment.java` and `word/LetterWord.java`.
+//! Letter word and fragment model.
 //!
 //! Unlike `ShapeWordFragment`, `LetterWordFragment::get_key()` IS space-padded by head/tail (it is
 //! the from-direction locate key), and each fragment carries a `Nature` that latches SAARMAG -> X.
@@ -20,7 +20,7 @@ impl LetterWordFragment {
         Self { head: None, tail: None, content: Vec::new(), nature: Nature::Saarmag }
     }
 
-    /// Space-padded by head/tail context. Java `getKey` (throws on null head/tail — unreachable here).
+    /// Space-padded by head/tail context.
     pub fn get_key(&self) -> String {
         if self.content.is_empty() {
             return String::new();
@@ -40,7 +40,7 @@ impl LetterWordFragment {
         s
     }
 
-    /// Java `setNature`: one-way latch SAARMAG -> non-SAARMAG.
+    /// One-way latch `Saarmag` -> non-`Saarmag`.
     pub fn set_nature(&mut self, nature: Nature) {
         if self.nature == Nature::Saarmag && nature != Nature::Saarmag {
             self.nature = nature;
@@ -102,7 +102,7 @@ impl LetterWord {
         Self { nature: Nature::Saarmag, fragments: Vec::new() }
     }
 
-    /// Java `add`: latch the word nature from the first non-SAARMAG fragment, then append.
+    /// Latch the word nature from the first non-`Saarmag` fragment, then append.
     pub fn add(&mut self, fragment: LetterWordFragment) {
         if self.nature == Nature::Saarmag && fragment.nature != Nature::Saarmag {
             self.nature = fragment.nature;
@@ -118,8 +118,8 @@ impl LetterWord {
         !self.is_blank()
     }
 
-    /// Java `removeInvalidCodePointFromEnd`: trim trailing single-char VS/FVS fragments that
-    /// duplicate the preceding fragment's last char (and mark that fragment's tail OTHER).
+    /// Trim trailing single-char VS/FVS fragments that duplicate the preceding fragment's last
+    /// char (and mark that fragment's tail `Other`).
     pub fn remove_invalid_code_point_from_end(&mut self) {
         if self.fragments.is_empty() {
             return;

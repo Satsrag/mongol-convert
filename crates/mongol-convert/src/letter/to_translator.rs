@@ -1,4 +1,4 @@
-//! Port of `letter/to/LetterToTranslator.java`. Zvvnmod -> Letter.
+//! ZVVNMOD -> Letter translator.
 //!
 //! Reuses the shape word model (`ShapeWord`/`ShapeWordFragment`, keyed unpadded). Greedy match, but
 //! on a miss it starts the next fragment with the current char inline (no reprocess index). The rule

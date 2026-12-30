@@ -1,6 +1,6 @@
 /* Smoke test for the mongol-convert C ABI: translate(argv[1], argv[2], argv[3]) and print the result.
  * Drives the .dylib/.so exactly as a server (PHP FFI / cgo / JNI) would; the harness compares
- * its stdout against the Java golden corpus. */
+ * its stdout against the shared golden corpus. */
 #include "mongol_convert.h"
 #include <stdio.h>
 

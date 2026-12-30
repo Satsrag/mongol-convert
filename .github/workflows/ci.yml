@@ -14,7 +14,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable
         with:
           targets: wasm32-unknown-unknown
-      # Unit tests + the 11,492-row golden parity (vs the committed Java oracle output)
+      # Unit tests + the 11,492-row golden regression corpus
       # + the randomized no-panic fuzz test, across the whole workspace.
       # UTN #57 output is part of the default build: the pure-Rust `zvvnmod-utn57` backend is
       # linked in, so no Python, installer, or command is needed anywhere in CI.

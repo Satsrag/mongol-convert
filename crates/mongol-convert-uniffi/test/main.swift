@@ -1,6 +1,6 @@
 // Smoke test for the UniFFI Swift binding: translate(argv) -> stdout.
 // Compiled with the generated mongol_convert_uniffi.swift and linked against libmongol_convert_uniffi, this exercises
-// the exact code an iOS app would run. The harness compares stdout to the Java golden corpus.
+// the exact code an iOS app would run. The harness compares stdout to the shared golden corpus.
 // (Named main.swift so top-level statements are allowed in a multi-file build.)
 import Foundation
 

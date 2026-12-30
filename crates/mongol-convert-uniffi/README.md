@@ -15,7 +15,7 @@ version() -> String
 ## Status
 
 Swift binding **verified on host** (arm64-apple-darwin): the generated Swift, linked against
-`libmongol_convert_uniffi`, matches the Java golden corpus **120/120 byte-exact** across Z52↔MenkShape,
+`libmongol_convert_uniffi`, matches the shared golden corpus **120/120 byte-exact** across Z52↔MenkShape,
 Delehi→MenkLetter, MenkLetter→Z52. Kotlin is generated; run it on a JVM/Android with JNA.
 
 ## Generate the bindings

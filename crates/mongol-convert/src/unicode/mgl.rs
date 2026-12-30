@@ -1,8 +1,4 @@
-//! Mongolian Unicode block predicates. Port of `word/MglUnicodeBlock.java`.
-//!
-//! All ranges/sets are transcribed verbatim from the Java source (the authoritative oracle).
-//! Note the Java/PHP divergence captured by tests: `is_giiguulegch` upper bound is **U+1842**
-//! in Java (PHP stops at U+183F); Java wins.
+//! Mongolian Unicode block predicates (vowels, consonants, vowel-harmony nature, format controls).
 
 use crate::word::nature::Nature;
 
@@ -59,8 +55,7 @@ pub fn get_code_nature(ch: char) -> Nature {
     }
 }
 
-/// `isEhshig`: the ehshig set, plus U+1827. (Java takes a nullable `Character`; callers using
-/// `Option<char>` should treat `None` as false, matching the Java null guard.)
+/// Vowel (`ehshig`) set plus `U+1827` (EE).
 #[inline]
 pub fn is_ehshig(ch: char) -> bool {
     in_ehshig_set(ch) || ch == '\u{1827}'
@@ -72,7 +67,7 @@ pub fn is_traditional_ehshig(ch: char) -> bool {
     in_ehshig_set(ch)
 }
 
-/// `isGiiguulegch`: U+1828..=U+1842. (Java upper bound; PHP's U+183F is the wrong one.)
+/// Consonant (`giiguulegch`) range: `U+1828..=U+1842` (including Galik letters through CHI).
 #[inline]
 pub fn is_giiguulegch(ch: char) -> bool {
     ch >= '\u{1828}' && ch <= '\u{1842}'
@@ -122,9 +117,9 @@ mod tests {
     }
 
     #[test]
-    fn giiguulegch_upper_bound_is_1842_java_not_183f() {
+    fn giiguulegch_upper_bound_is_1842() {
         assert!(is_giiguulegch('\u{1828}'));
-        assert!(is_giiguulegch('\u{1842}')); // Java includes this; PHP wrongly stops at 183F
+        assert!(is_giiguulegch('\u{1842}')); // includes Galik letters through U+1842 (CHI)
         assert!(!is_giiguulegch('\u{1827}'));
         assert!(!is_giiguulegch('\u{1843}'));
     }

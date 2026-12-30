@@ -66,7 +66,6 @@ Go、Python、PHP、Java、Dart 等可以通过 C ABI 调用。各语言示例�
 ## 注意
 
 - 迁移数据时请保留原文和它的源编码。转换可能合并不同写法，往返转换不保证完全一致。
-- 旧编码之间的转换已与原 Java 实现逐字节比对。
 
 ## 开发
 
@@ -84,4 +83,4 @@ cargo test --workspace --locked
 
 ## 许可证
 
-Apache-2.0。本项目原名 `meco`，移植自 Java 版 [east-mod/meco](https://github.com/east-mod/meco)。
+Apache-2.0。最初源自 [east-mod/meco](https://github.com/east-mod/meco)，现作为独立项目维护。

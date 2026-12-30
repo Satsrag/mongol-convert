@@ -1,6 +1,4 @@
 /target
-/tools/*/out/
-/tools/oracle-java/deps-cp.txt
 # generated bindings + compiled smoke-test binaries (reproducible; see each crate's README)
 /crates/mongol-convert-uniffi/bindings/
 /crates/mongol-convert-uniffi/test/swift_smoke

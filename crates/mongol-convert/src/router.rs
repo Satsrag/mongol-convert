@@ -1,9 +1,9 @@
-//! Top-level routing. Port of `service/TranslateService.java` (no Spring DI).
+//! Top-level conversion routing.
 //!
-//! Hub-and-spoke through Zvvnmod: decode `from` to the hub (unless it is the hub), then encode the
-//! hub to `to` (unless it is the hub). Short-circuit exactly as Java: identity or blank input is
-//! returned unchanged. Oyun stays Unsupported in both directions. UTN #57 goes both ways, handed
-//! to the pure-Rust `zvvnmod-utn57` crate in process rather than through the letter/shape tables.
+//! Hub-and-spoke through ZVVNMOD: decode `from` to the hub (unless it is the hub), then encode the
+//! hub to `to` (unless it is the hub). Blank input is returned unchanged; same-encoding conversion
+//! returns normalized input. `Oyun` stays unsupported in both directions. UTN #57 goes both ways
+//! via the in-process pure-Rust `zvvnmod-utn57` crate.
 
 use crate::code_type::{CodeSeries, CodeType};
 use crate::dispatch::{letter_from_rule, letter_to_rule, shape_from_rule, shape_to_rule};
@@ -158,14 +158,13 @@ fn translate_inner(
     translate_to(to, &hub)
 }
 
-/// The nirugu, as the Zvvnmod hub spells it.
+/// The nirugu, as the ZVVNMOD hub spells it.
 ///
-/// ZVVNMOD's own inventory has a code for it and the UTN #57 crate uses that one, so the hub does
-/// too: it is the hub's own spelling, the way every other hub code is. The legacy tables were
-/// dumped from Java, which knew the nirugu only as Unicode's `U+180A` — MenkShape maps that to
-/// `E23E`, the Unicode encodings keep it as it is — so each side is handed the spelling it knows,
-/// the way the suffix boundary already is below. Left untranslated, `E0E5` reached MenkShape
-/// output and rendered as a missing glyph (Satsrag/mongol-convert#29).
+/// ZVVNMOD's own inventory has a code for it (`U+E0E5`) and `zvvnmod-utn57` uses that one, so the
+/// hub does too. The legacy encoding tables spell the nirugu as Unicode's `U+180A` — MenkShape
+/// maps `U+180A` to `U+E23E`, and Unicode encodings keep `U+180A` as-is — so each side is handed
+/// the spelling it expects. Left untranslated, `E0E5` reached MenkShape output and rendered as a
+/// missing glyph (Satsrag/mongol-convert#29).
 const HUB_NIRUGU: &str = "\u{E0E5}";
 
 /// The nirugu as the legacy tables and the Unicode encodings spell it.
@@ -174,12 +173,12 @@ const UNICODE_NIRUGU: &str = "\u{180A}";
 /// The hub's word-initial G + O-final ligature, `E096` (`G i O f`).
 ///
 /// ZVVNMOD's font never had this glyph. Every other bowed consonant carries both a word-initial
-/// and a medial ligature with a final O; G has only the medial `G m O f`, `E09C`, so Menksoft —
-/// and the Java tables dumped from it — wrote that at the start of a word too. The hub is
-/// positional and the UTN #57 encoder reads it that way: a medial glyph with nothing to its left
-/// can only be spelled with an invented ZWJ (Satsrag/mongol-convert#32). So the hub promotes a
-/// word-initial `E09C` to `E096`, which `zvvnmod-utn57` knows as `G_O_ISOL`, and demotes it again
-/// for the legacy tables, whose ink for `E09C` is exactly the initial ligature's.
+/// and a medial ligature with a final O; G has only the medial `G m O f`, `E09C`, so Menksoft
+/// tables wrote `E09C` at the start of a word too. The hub is positional and the UTN #57 encoder
+/// reads it that way: a medial glyph with nothing to its left can only be spelled with an invented
+/// ZWJ (Satsrag/mongol-convert#32). So the hub promotes a word-initial `E09C` to `E096`, which
+/// `zvvnmod-utn57` knows as `G_O_ISOL`, and demotes it again for the legacy tables, whose ink for
+/// `E09C` is exactly the initial ligature's.
 const HUB_G_O_ISOL: char = '\u{E096}';
 
 /// The medial ligature the legacy tables spell the whole word with.
@@ -216,7 +215,7 @@ fn is_transparent_mark(c: char) -> bool {
 }
 
 fn joins_to_the_right(c: char) -> bool {
-    // The Java set does not know the hub's own codes, E0E5 and E096.
+    // Include hub-only codes E0E5 (nirugu) and E096 (word-initial G+O ligature) alongside ZVVNMOD_CODES.
     is_zvvnmod_code(c) || matches!(c, HUB_G_O_ISOL | '\u{E0E5}' | '\u{180A}' | '\u{200D}')
 }
 

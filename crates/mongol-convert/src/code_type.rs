@@ -1,28 +1,25 @@
-//! Encoding type system. Port of `translate/enumeration/CodeType.java` + `CodeSeries.java`.
+//! Encoding type system (`CodeType` and `CodeSeries`).
 //!
-//! Java `CodeType.get` matches `enumName.toLowerCase()`, e.g. `Menk_Shape` -> `"menk_shape"`.
-//! That lowercased-enum-name form is the **canonical** string here; the PHP underscore-stripped
-//! form (`"menkshape"`) is accepted as a compatibility alias (design decision #1).
+//! Canonical names are snake_case (e.g. `"menk_shape"`); underscore-stripped aliases
+//! (e.g. `"menkshape"`) are also accepted when parsing.
 
 use crate::error::MongolConvertError;
 use std::str::FromStr;
 
 /// Dispatch classification: a code is decoded/encoded either via the letter rules or the shape rules.
-/// Port of `CodeSeries.java`.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum CodeSeries {
     Letter,
     Shape,
 }
 
-/// The supported Mongolian encodings. One variant per Java `CodeType` (in declaration order).
-/// `Zvvnmod` is the intermediate hub. Port of `CodeType.java` lines 14-20.
+/// The supported Mongolian encodings. `Zvvnmod` is the intermediate hub.
 ///
 /// `Oyun` and `Utn57` are parseable. `Oyun` remains unsupported in both directions; UTN #57
 /// converts both ways through the in-process `zvvnmod-utn57` backend.
 ///
-/// `Utn57Shape` has no Java counterpart: it is the written-unit spelling of a UTN #57 text
-/// (ᠰᠠᠢᠨ as `SAIIA`), read and written through `Utn57`.
+/// `Utn57Shape` is the written-unit spelling of a UTN #57 text (ᠰᠠᠢᠨ as `SAIIA`), read and
+/// written through `Utn57`.
 #[derive(Copy, Clone, PartialEq, Eq, Hash, Debug)]
 pub enum CodeType {
     Zvvnmod,
@@ -36,7 +33,7 @@ pub enum CodeType {
 }
 
 impl CodeType {
-    /// The code's series. Port of Java's stored `codeSeries` final field, as a `const fn`.
+    /// The encoding's rule series (letter vs shape).
     pub const fn code_series(self) -> CodeSeries {
         match self {
             CodeType::Zvvnmod => CodeSeries::Shape,
@@ -50,7 +47,7 @@ impl CodeType {
         }
     }
 
-    /// Canonical string form (the Java lowercased-enum-name form).
+    /// Canonical snake_case string form.
     pub const fn canonical_str(self) -> &'static str {
         match self {
             CodeType::Zvvnmod => "zvvnmod",
@@ -64,8 +61,8 @@ impl CodeType {
         }
     }
 
-    /// Case-insensitive lookup, mirroring Java `CodeType.get`. Accepts the canonical Java form
-    /// and the PHP underscore-stripped alias. Errors with [`MongolConvertError::UnsupportedEnumType`].
+    /// Case-insensitive lookup accepting canonical snake_case names and underscore-stripped
+    /// aliases. Errors with [`MongolConvertError::UnsupportedEnumType`].
     pub fn get(value: &str) -> Result<CodeType, MongolConvertError> {
         value.parse()
     }
@@ -94,7 +91,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn series_matches_java() {
+    fn code_series_classification() {
         assert_eq!(CodeType::Zvvnmod.code_series(), CodeSeries::Shape);
         assert_eq!(CodeType::Delehi.code_series(), CodeSeries::Letter);
         assert_eq!(CodeType::MenkShape.code_series(), CodeSeries::Shape);
@@ -105,7 +102,7 @@ mod tests {
     }
 
     #[test]
-    fn parse_canonical_java_form() {
+    fn parse_canonical_names() {
         assert_eq!("menk_shape".parse::<CodeType>().unwrap(), CodeType::MenkShape);
         assert_eq!("Menk_Shape".parse::<CodeType>().unwrap(), CodeType::MenkShape);
         assert_eq!("ZVVNMOD".parse::<CodeType>().unwrap(), CodeType::Zvvnmod);
@@ -113,7 +110,7 @@ mod tests {
     }
 
     #[test]
-    fn parse_php_alias() {
+    fn parse_compact_aliases() {
         assert_eq!("menkshape".parse::<CodeType>().unwrap(), CodeType::MenkShape);
         assert_eq!("menkletter".parse::<CodeType>().unwrap(), CodeType::MenkLetter);
     }

@@ -20,7 +20,7 @@ with no network or filesystem access.
 
 ## Status
 
-Verified on Node (wasm-bindgen `--target nodejs`): **200/200 byte-exact** vs the Java golden corpus
+Verified on Node (wasm-bindgen `--target nodejs`): **200/200 byte-exact** against the shared golden corpus
 across Z52↔MenkShape, Delehi↔Z52, Menk_Letter→Delehi, Delehi→Menk_Letter.
 
 ## Build

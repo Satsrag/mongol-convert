@@ -1,4 +1,4 @@
-//! Shape word + fragment model. Port of `word/ShapeWordFragment.java` and `word/ShapeWord.java`.
+//! Shape word and fragment model.
 //!
 //! Load-bearing subtlety (per the design risks): `get_key()` is the raw content (UNpadded, used by
 //! the *to-shape* rules), while `get_locate_key()` is space-padded by head/tail `CharType` (used by
@@ -24,7 +24,7 @@ impl ShapeWordFragment {
         self.content.push(c);
     }
 
-    /// Java `pop`: errors with `NOTHING_TO_POP` if empty.
+    /// Pop the last character, returning `NothingToPop` if empty.
     pub fn pop(&mut self) -> Result<(), MongolConvertError> {
         if self.content.is_empty() {
             return Err(MongolConvertError::NothingToPop);
@@ -53,14 +53,13 @@ impl ShapeWordFragment {
         &self.content
     }
 
-    /// Raw content joined, no padding. Java `getKey`.
+    /// Raw content joined, no padding.
     pub fn get_key(&self) -> String {
         self.content.iter().collect()
     }
 
-    /// Content with a leading/trailing U+0020 when head/tail is not Mongolian. Java `getLocateKey`.
-    /// Only the from-shape rules call this, and the translator always sets head+tail beforehand
-    /// (Java would throw `UNICODE_TYPE_NOT_BE_NULL` on null — that state is unreachable here).
+    /// Content with a leading/trailing `U+0020` when head/tail is not Mongolian.
+    /// Only the from-shape rules call this, and the translator always sets head and tail beforehand.
     pub fn get_locate_key(&self) -> String {
         if self.content.is_empty() {
             return String::new();
@@ -88,11 +87,11 @@ pub struct ShapeWord {
 
 impl ShapeWord {
     pub fn new() -> Self {
-        // Java ShapeWord defaults to CHAGH (vs LetterWord's SAARMAG).
+        // ShapeWord defaults to Chagh (unlike LetterWord's Saarmag).
         Self { nature: Nature::Chagh, fragments: Vec::new() }
     }
 
-    /// Java `add`: latches nature to HUNDII for three magic fragment keys, then appends.
+    /// Latch nature to `Hundii` for the three feminine-indicator fragment keys, then append.
     pub fn add(&mut self, fragment: ShapeWordFragment) {
         let k = fragment.get_key();
         if k == "\u{e006}\u{e00d}" || k == "\u{e031}" || k == "\u{e006}\u{e006}\u{e00d}" {

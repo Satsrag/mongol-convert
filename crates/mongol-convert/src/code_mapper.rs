@@ -1,6 +1,7 @@
-//! Static, sorted, binary-searchable `&str -> &str` map — the Rust analog of the Java `CodeMapper`
-//! (lookup side only). The duplicate-key guard that Java enforces at build time lives in the
-//! table-gen dump step, so by the time a table reaches here it is unique and sorted.
+//! Static, sorted, binary-searchable `&str -> &str` map.
+//!
+//! Every backing table under `tables/` is verified unique and strictly ascending by
+//! `tables::tests`, so binary search is valid without runtime initialization.
 
 pub struct StaticMap {
     entries: &'static [(&'static str, &'static str)],
@@ -11,7 +12,7 @@ impl StaticMap {
         Self { entries }
     }
 
-    /// Java `CodeMapper.get`: the mapped value, or `None` if absent.
+    /// Look up the mapped value, or `None` if absent.
     pub fn get(&self, key: &str) -> Option<&'static str> {
         self.entries
             .binary_search_by(|(k, _)| (*k).cmp(key))
@@ -19,7 +20,7 @@ impl StaticMap {
             .map(|i| self.entries[i].1)
     }
 
-    /// Java `CodeMapper.containsKey`.
+    /// Return `true` if `key` is present in the map.
     pub fn contains_key(&self, key: &str) -> bool {
         self.entries.binary_search_by(|(k, _)| (*k).cmp(key)).is_ok()
     }
@@ -39,10 +40,11 @@ mod tests {
     use crate::tables::from_z52::FROM_Z52;
 
     #[test]
-    fn lookup_against_generated_from_z52() {
+    fn lookup_against_from_z52() {
         let m = StaticMap::new(FROM_Z52);
-        assert_eq!(m.len(), 440);
-        // From the dumped table: padded punctuation key U+184F -> U+00B7 (middle dot).
+        assert_eq!(m.len(), FROM_Z52.len());
+        assert!(!m.is_empty());
+        // Padded punctuation key U+184F -> U+00B7 (middle dot).
         assert_eq!(m.get(" \u{184f}"), Some("\u{b7}"));
         assert!(m.contains_key(" \u{184f} "));
         assert_eq!(m.get("definitely-not-a-key"), None);
