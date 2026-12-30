@@ -338,6 +338,7 @@ mod tests {
             ("\u{E00C}\u{202F}\u{E09C}", "\u{E00C}\u{202F}\u{E096}"),
             // Joined on the left: a hub shape, the nirugu either way, a ZWJ.
             ("\u{E000}\u{E005}\u{E09C}", "\u{E000}\u{E005}\u{E09C}"),
+            ("\u{E0E7}\u{E09C}", "\u{E0E7}\u{E09C}"),
             ("\u{E0E5}\u{E09C}", "\u{E0E5}\u{E09C}"),
             ("\u{180A}\u{E09C}", "\u{180A}\u{E09C}"),
             ("\u{200D}\u{E09C}", "\u{200D}\u{E09C}"),
@@ -359,5 +360,11 @@ mod tests {
         let hub = HUB_NIRUGU.chars().next().unwrap();
         assert_eq!(u32::from(hub), zvvnmod_utn57::NIRUGU.0);
         assert_eq!(UNICODE_NIRUGU, "\u{180A}");
+    }
+
+    #[test]
+    fn the_hub_zr_init_is_the_utn57_crate_inventory_code() {
+        assert!(is_zvvnmod_code('\u{E0E7}'));
+        assert_eq!(u32::from('\u{E0E7}'), zvvnmod_utn57::ZR_INIT.0);
     }
 }

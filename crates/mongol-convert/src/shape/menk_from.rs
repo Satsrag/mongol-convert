@@ -18,7 +18,7 @@ impl ShapeTranslateRule for MenkShapeFrom {
         if sorted_contains(MENK_SHAPE_NOT_SUPPORT, c) {
             return false;
         }
-        ('\u{e263}'..='\u{e34a}').contains(&c) || ('\u{e234}'..='\u{e261}').contains(&c)
+        ('\u{e263}'..='\u{e34f}').contains(&c) || ('\u{e234}'..='\u{e261}').contains(&c)
     }
 
     fn contains(&self, fragment: &ShapeWordFragment) -> bool {

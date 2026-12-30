@@ -18,8 +18,8 @@ pub static ZVVNMOD_CODES: &[char] = &[
     '\u{e099}', '\u{e09a}', '\u{e09b}', '\u{e09c}', '\u{e09d}', '\u{e09f}', '\u{e0a0}', '\u{e0a1}', 
     '\u{e0a2}', '\u{e0a3}', '\u{e0a5}', '\u{e0a6}', '\u{e0a7}', '\u{e0a8}', '\u{e0a9}', '\u{e0aa}', 
     '\u{e0ad}', '\u{e0ae}', '\u{e0af}', '\u{e0b0}', '\u{e0b1}', '\u{e0b6}', '\u{e0b7}', '\u{e0b8}', 
-    '\u{e0b9}', '\u{e0ba}', '\u{e0bb}', '\u{e0bc}', '\u{e0cd}', '\u{e0ce}', '\u{e0cf}', '\u{e0d0}', 
-    '\u{e140}', '\u{e141}', '\u{e142}', '\u{e143}', '\u{e144}', 
+    '\u{e0b9}', '\u{e0ba}', '\u{e0bb}', '\u{e0bc}', '\u{e0cd}', '\u{e0ce}', '\u{e0cf}', '\u{e0d0}',
+    '\u{e0e7}', '\u{e140}', '\u{e141}', '\u{e142}', '\u{e143}', '\u{e144}',
 ];
 
 pub static ZVVNMOD_TAIL_CODES: &[char] = &[
