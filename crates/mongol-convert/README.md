@@ -1,8 +1,12 @@
 # mongol-convert
 
-Convert traditional Mongolian text between encodings (Delehi, MenkLetter, UTN #57, MenkShape, Z52, ZVVNMOD). Pure Rust, no I/O, builds for native and `wasm32`. MSRV 1.82.
+A Rust fork of [east-mod/meco](https://github.com/east-mod/meco) that adds UTN #57 support.
 
-传统蒙古文编码转换（支持 Delehi、MenkLetter、UTN #57、MenkShape、Z52、ZVVNMOD）。纯 Rust 实现，无 I/O，可编译到本地平台和 `wasm32`。最低 Rust 版本 1.82。
+本项目是 [east-mod/meco](https://github.com/east-mod/meco) 的 Rust 版 fork，新增了 UTN #57 支持。
+
+Convert traditional Mongolian text between encodings. Pure Rust, no I/O, builds for native and `wasm32`. MSRV 1.82.
+
+传统蒙古文编码转换。纯 Rust 实现，无 I/O，可编译到本地平台和 `wasm32`。最低 Rust 版本 1.82。
 
 **Try it online / 在线试用:** <https://www.satsrag.dev/convert/>
 
@@ -85,4 +89,4 @@ C、Swift、Android、WebAssembly 包，以及用法和验证说明见上方仓�
 
 Related / 相关项目: [mongol-norm](https://crates.io/crates/mongol-norm) — UTN #57 shaping engine and canonical normalizer, used for UTN #57 output. / UTN #57 字形引擎与规范化工具，`mongol-convert` 用它生成 UTN #57 输出。
 
-License / 许可证: Apache-2.0 (originally derived from [east-mod/meco](https://github.com/east-mod/meco); now maintained independently)
+License / 许可证: Apache-2.0
